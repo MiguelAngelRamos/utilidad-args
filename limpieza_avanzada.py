@@ -16,11 +16,15 @@ def super_limpieza(df, *columnas_a_borrar, **filtros):
 
     df_limpio = df.drop(columns=list(columnas_a_borrar))  # Elimina las columnas especificadas, ignora si no existen
     # {ciudad: 'Valparaíso'} -> columna = 'ciudad', valor = 'Valparaíso'    
+    # {ciudad: ['Valparaíso', 'Santiago']} -> columna = 'ciudad', valor = ['Valparaíso', 'Santiago']
     print(f"\n {df_limpio}")
     for columna, valor in filtros.items():
         if columna in df_limpio.columns:
-            # Ejemplo : df_limpio = df_limpio[df_limpio['ciudad'] == 'Valparaíso']
-            df_limpio = df_limpio[df_limpio[columna] == valor]  # Filtra el DataFrame según los filtros proporcionados
+            if isinstance(valor, list):
+                # df_limpio[columna].isin(valor) devuelve una serie booleana que es True para las filas donde el valor de la columna coincide con alguno de los valores en la lista.
+                df_limpio = df_limpio[df_limpio[columna].isin(valor)]  # Filtra el DataFrame según los filtros proporcionados
+            else:
+                df_limpio = df_limpio[df_limpio[columna] == valor]  # Filtra el DataFrame según los filtros proporcionados
     return df_limpio
             
 
@@ -33,6 +37,6 @@ if __name__ == "__main__":
 
     # 'puntos' entra *args
     # ciudad = 'Valparaíso' entra **kwargs
-    df_resultado = super_limpieza(df_original, 'puntos', ciudad='Valparaíso')
+    df_resultado = super_limpieza(df_original, 'puntos', ciudad=['Valparaíso', 'Santiago'])
     print("\n--Datos Limpios--")
     print(df_resultado)
