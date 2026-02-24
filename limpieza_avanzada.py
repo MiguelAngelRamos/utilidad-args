@@ -17,8 +17,11 @@ def super_limpieza(df, *columnas_a_borrar, **filtros):
     df_limpio = df.drop(columns=list(columnas_a_borrar))  # Elimina las columnas especificadas, ignora si no existen
     # {ciudad: 'Valparaíso'} -> columna = 'ciudad', valor = 'Valparaíso'    
     print(f"\n {df_limpio}")
-    # for columna, valor in filtros.items():
-    #     if columna in df_limpio.columns:
+    for columna, valor in filtros.items():
+        if columna in df_limpio.columns:
+            # Ejemplo : df_limpio = df_limpio[df_limpio['ciudad'] == 'Valparaíso']
+            df_limpio = df_limpio[df_limpio[columna] == valor]  # Filtra el DataFrame según los filtros proporcionados
+    return df_limpio
             
 
 
@@ -30,4 +33,6 @@ if __name__ == "__main__":
 
     # 'puntos' entra *args
     # ciudad = 'Valparaíso' entra **kwargs
-    super_limpieza(df_original, 'puntos', ciudad='Valparaíso')
+    df_resultado = super_limpieza(df_original, 'puntos', ciudad='Valparaíso')
+    print("\n--Datos Limpios--")
+    print(df_resultado)
